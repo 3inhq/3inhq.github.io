@@ -1569,7 +1569,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
           </div>
         </section>`;
     }
-    function renderBoxTeamTasks(d) {
+    function renderBoxTeamTasks(d, title) {
       const today = d.today;
       const items = d.items;
       const groups = {};
@@ -1578,7 +1578,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       return `
         <section dir="${kbDir()}" class="kb-surface kb-quad-box kb-admin-main-box rounded-2xl overflow-hidden">
           <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between shrink-0">
-            <div><h2 class="font-bold text-sm sm:text-[15px]">${t('todayTasks')}</h2>
+            <div><h2 class="font-bold text-sm sm:text-[15px]">${title || t('todayTasks')}</h2>
             <p class="text-xs text-[var(--muted-foreground)]">${t('teamTasksSub')}</p></div>
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full kb-badge-primary">${items.length}</span>
           </div>
@@ -1748,29 +1748,36 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     function kbBox(title, sub, body, extra='') { return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden" ${extra}>${kbJiraHead(title,sub)}<div class="p-3 overflow-y-auto kb-scroll space-y-2">${body}</div></section>`; }
     function renderBoxMyTasks(d) {
       const mine = state.liveTasks.filter(x=>!x.done);
-      return kbBox('مهامي','أي مهمة تضيفها من غير وقت', `<form onsubmit="handleAddLiveTask(event)" class="flex gap-2"><input id="liveTaskInput" type="text" placeholder="أضف مهمة..." class="kb-input flex-1 min-w-0" required><button class="px-3 rounded-xl text-white text-sm font-bold" style="background:var(--primary)">إضافة</button></form>` + (mine.length?mine.map(x=>`<label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border)] text-sm"><input type="checkbox" onchange="toggleLiveTask('${x.id}')" class="accent-[var(--primary)]"><span class="truncate">${esc(x.title)}</span></label>`).join(''):'<div class="kb-admin-empty">لا توجد مهام</div>'));
+      return kbBox('مهامي','مهامك الشخصية — أضف مهمة دون موعد', `<form onsubmit="handleAddLiveTask(event)" class="flex gap-2"><input id="liveTaskInput" type="text" placeholder="أضف مهمة..." class="kb-input flex-1 min-w-0" required><button class="px-3 rounded-xl text-white text-sm font-bold" style="background:var(--primary)">إضافة</button></form>` + (mine.length?mine.map(x=>`<label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border)] text-sm"><input type="checkbox" onchange="toggleLiveTask('${x.id}')" class="accent-[var(--primary)]"><span class="truncate">${esc(x.title)}</span></label>`).join(''):'<div class="kb-admin-empty">لا توجد مهام</div>'));
     }
     function renderBoxTeam(d) {
       const rows = KB_MB_MEMBERS.map(name=>{ const mine=state.clients.filter(c=>c.mbOwner===name); const camps=mine.flatMap(c=>c.campaigns||[]); const dot=camps.some(x=>x.status==='Paused'||x.status==='Ended')?'var(--error)':camps.some(x=>x.status==='Active')?'#16a34a':'transparent'; return `<div class="flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border)]"><span class="font-bold text-sm flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-[var(--border)]" style="background:${dot}"></span>${esc(name)}</span><span class="text-xs text-[var(--muted-foreground)]">${mine.length} عميل</span></div>`; }).join('');
-      return kbBox('الفريق','الاسم وعدد العملاء وحالة الحملات', rows + '<p class="text-[11px] text-[var(--muted-foreground)]">أخضر: حملة شغالة • أحمر: حملة فيها مشكلة • شفاف: لا توجد حملات شغالة</p>');
+      return kbBox('الفريق','الأعضاء وعدد العملاء وحالة الحملات', rows + '<p class="text-[11px] text-[var(--muted-foreground)]">أخضر: حملة شغالة • أحمر: حملة فيها مشكلة • شفاف: لا توجد حملات شغالة</p>');
     }
     function renderBoxRenewSoon(d) {
       const rows=d.redRenewals.map(c=>{const info=getContractInfo(c);return `<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-start cursor-pointer" style="border-color:var(--error)"><span class="font-bold text-sm truncate">${esc(c.name)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">${esc(info.label)}</span></button>`;}).join('');
-      return kbBox('عملاء قربوا يجددوا','آخر 7 أيام في انتهاء العقد', rows||'<div class="kb-admin-empty">لا يوجد عملاء في آخر 7 أيام</div>');
+      return kbBox('تجديدات قريبة','عقود تنتهي خلال 7 أيام', rows||'<div class="kb-admin-empty">لا يوجد عملاء في آخر 7 أيام</div>');
     }
     function renderBoxUnassigned(d) {
       const rows=d.fresh.map(c=>`<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-start cursor-pointer" style="border-color:var(--error);background:color-mix(in srgb,var(--error) 6%,var(--card))"><span class="font-bold text-sm truncate">${esc(c.name)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">مش متوزع</span></button>`).join('');
-      return kbBox('عملاء مش متوزعين','محتاجين توزيع', rows||'<div class="kb-admin-empty">الكل متوزع</div>', 'style="border:2px solid var(--error)"');
+      return kbBox('عملاء بلا توزيع','في انتظار التوزيع على الفريق', rows||'<div class="kb-admin-empty">الكل متوزع</div>', 'style="border:2px solid var(--error)"');
     }
     function renderBoxCampaignsSmall(d) {
       const broken=d.allCampaigns.filter(c=>c.status==='Ended').length;
       const body=`<div class="grid grid-cols-4 gap-2 text-center text-xs">${[['شغالة',d.running.length],['واقفة',d.stopped.length],['عطل',broken],['الكل',d.allCampaigns.length]].map(x=>`<div class="p-2 rounded-lg border border-[var(--border)]"><div class="text-lg font-bold">${x[1]}</div>${x[0]}</div>`).join('')}</div>` + d.running.map(c=>`<div class="px-3 py-2 rounded-xl border border-[var(--border)] text-sm truncate">🟢 <b>${esc(c.clientName)}</b> — ${esc(c.name||c.platform)}</div>`).join('');
-      return kbBox('الحملات','ملخص سريع', body||'<div class="kb-admin-empty">لا توجد حملات</div>');
+      return kbBox('ملخص الحملات','الحملات النشطة والمتوقفة والمعطلة', body||'<div class="kb-admin-empty">لا توجد حملات</div>');
     }
     function renderBoxCampaignsDetails(d) {
-      const cols=['العميل','الحملة','المنصة','الهدف','الميزانية','المصروف','CTR','ATC'];
-      const body=d.running.length?`<div class="overflow-x-auto"><table class="w-full text-xs" style="border-collapse:collapse"><thead><tr>${cols.map(c=>`<th class="p-2 border-b border-[var(--border)] text-start">${c}</th>`).join('')}</tr></thead><tbody>${d.running.map(c=>`<tr>${[c.clientName,c.name||'',c.platform||'',c.objective||'—',c.budget||'—',c.spent||'—',c.ctr??'—',c.atc??c.addToCart??'—'].map(v=>`<td class="p-2 border-b border-[var(--border)] whitespace-nowrap">${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="text-[11px] text-[var(--muted-foreground)]">CTR وATC يظهروا لما بيانات الحملة توصل من المنصة.</p>`:'<div class="kb-admin-empty">لا توجد حملات شغالة</div>';
-      return kbBox('تفاصيل الحملات الشغالة','أعمدة حسب بيانات كل حملة', body);
+      if(!d.running.length) return kbBox('تفاصيل الحملات النشطة','مرّر لعرض كل حملة على حدة','<div class="kb-admin-empty">لا توجد حملات نشطة</div>');
+      const slides=d.running.map(c=>`<div style="scroll-snap-align:start;min-width:100%" class="px-1"><div class="font-bold text-sm mb-2">${esc(c.clientName)} — ${esc(c.name||'')}</div><div class="grid grid-cols-3 gap-2 text-center text-xs">${[['المنصة',c.platform||'—'],['الهدف',c.objective||'—'],['الميزانية',c.budget||'—'],['المصروف',c.spent||'—'],['CTR',c.ctr??'—'],['ATC',c.atc??c.addToCart??'—']].map(x=>`<div class="p-2 rounded-lg border border-[var(--border)]"><div class="font-bold truncate">${esc(String(x[1]))}</div><div class="text-[var(--muted-foreground)] mt-1">${x[0]}</div></div>`).join('')}</div></div>`).join('');
+      const dots=d.running.map(()=>'<span class="w-2 h-2 rounded-full inline-block" style="background:var(--error)"></span>').join(' ');
+      return kbBox('تفاصيل الحملات النشطة','مرّر لعرض كل حملة على حدة', `<div class="flex overflow-x-auto kb-scroll" style="scroll-snap-type:x mandatory">${slides}</div><div class="text-center pt-2">${dots}</div><p class="text-[11px] text-[var(--muted-foreground)]">تظهر قيم CTR وATC عند وصول بيانات الحملة من المنصة.</p>`);
+    }
+
+    function kbSectionHead(title){ return `<div class="px-4 py-2 rounded-xl text-white font-bold text-sm" style="background:var(--error)">${title}</div>`; }
+    function renderBoxCurrentClients(d){
+      const rows=state.clients.filter(c=>!isClientExpired(c)&&c.azzrkStatus!=='not-active').map(c=>{const info=getContractInfo(c);return `<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border)] text-start cursor-pointer"><span class="font-bold text-sm truncate flex items-center gap-1.5">${kbHealthDot(c)}${esc(c.name)}</span><span class="text-xs text-[var(--muted-foreground)] shrink-0">${esc(c.mbOwner||'بلا توزيع')}</span></button>`;}).join('');
+      return kbBox('العملاء الحاليون','جميع العملاء النشطين ومسؤول كل عميل', rows||'<div class="kb-admin-empty">لا يوجد عملاء حاليون</div>');
     }
     function renderOverview() {
       if (kbRole === 'admin') {
@@ -1780,20 +1787,26 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
           ${renderAdminKpiStrip(d)}
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             ${renderBoxDecisions(d)}
-            ${renderBoxMyTasks(d)}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             ${renderBoxTeamTasks(d)}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${renderBoxMyTasks(d)}
             ${renderBoxTeam(d)}
+            ${renderBoxTeamTasks(d, 'مهام الفريق')}
+          </div>
+          ${kbSectionHead('العملاء')}
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${renderBoxCurrentClients(d)}
             ${renderBoxRenewSoon(d)}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             ${renderBoxUnassigned(d)}
-            ${renderBoxCampaignsSmall(d)}
-            ${renderBoxCampaignsDetails(d)}
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            ${renderBoxOverviewCalendar('kb-admin-main-box')}
+          ${kbSectionHead('الحملات')}
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            ${renderBoxCampaignsSmall(d)}
+            <div class="lg:col-span-2">${renderBoxCampaignsDetails(d)}</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div class="lg:col-span-2">${renderBoxOverviewCalendar('kb-admin-main-box')}</div>
             ${renderBoxRecentActivity(d, 'kb-admin-main-box')}
           </div>
         </div>`;
