@@ -1227,7 +1227,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     // i18n AR/EN (sidebar + overview + header + login)
     let kbLang = localStorage.getItem('kb_lang') === 'en' ? 'en' : 'ar';
     const KB_I18N = {
-      ar:{newClient:'عميل جديد',addClient:'إضافة عميل جديد',logout:'لوج اوت',kpiNew:'عملاء جدد محتاجين توزيع',kpiTasks:'تاسكات النهاردة',kpiRenew:'تجديدات الشهر',kpiStopped:'حملات واقفة بمشكلة',newClients:'العملاء الجدد',newClientsSub:'مش موزعين في أزرق ولا على عين',noNew:'لا يوجد عملاء جدد محتاجين توزيع',assignTo:'وزّع على…',needAssign:'محتاج توزيع',todayTasks:'تاسكات اليوم',teamTasksSub:'التيم كله — متقسمة بالممبر، والمتأخر أحمر',noTasks:'لا توجد تاسكات لليوم',meAdmin:'أنا (الأدمن)',late:'متأخرة',today:'النهاردة',more:'أخرى',renewals:'أقرب تجديدات',under7:'أقل من 7 أيام',allClients:'كل العملاء',noContracts:'لا توجد عقود قريبة',campSummary:'ملخص الحملات',allCamps:'كل الحملات',running:'شغالة',stopped:'واقفة',all:'الكل',noCamps:'لا توجد حملات بعد',calendar:'الكاليندر',fullCalendar:'الكاليندر الكامل',meetingToday:'اجتماع النهاردة',daysLeft:'باقي',day:'يوم',noMeet:'لا اجتماعات النهاردة ولا مناسبات قريبة',taskStatus:'حالة التاسكات',taskStatusSub:'نظرة سريعة على حالة شغل التيم',done:'مكتملة',inProg:'جاري العمل',pending:'قيد الانتظار',overdue:'متأخرة',taskUnit:'تاسك',noTasksReg:'لسه مفيش تاسكات مسجلة',workload:'حمل شغل التيم',workloadSub:'مين ماسك إيه — عملاء وتاسكات مفتوحة',unassigned:'غير موزع',clientUnit:'عميل',serviceSplit:'العملاء حسب الخدمة',serviceSplitSub:'تقسيمة العملاء على أنواع الخدمات',recent:'آخر نشاط',recentSub:'أحدث العقود والتاسكات المسجلة',contractStarted:'بدأ عقد ',taskAdded:'اتضافت تاسك: ',noActivity:'لسه مفيش نشاط مسجل',member:'ممبر',admin:'أدمن',mbOwner:'الميديا باير',azzrkActive:'أكتيف في أزرق',azzrkNotActive:'مش أكتيف في أزرق',notRegistered:'لسه ما سجلش في عين',registered:'مسجل في عين'},
+      ar:{newClient:'عميل جديد',addClient:'إضافة عميل جديد',logout:'لوج اوت',kpiNew:'عملاء جدد محتاجين توزيع',kpiTasks:'مهام متأخرة',kpiRenew:'تجديدات الشهر',kpiStopped:'حملات واقفة بمشاكل',newClients:'العملاء الجدد',newClientsSub:'مش موزعين في أزرق ولا على عين',noNew:'لا يوجد عملاء جدد محتاجين توزيع',assignTo:'وزّع على…',needAssign:'محتاج توزيع',todayTasks:'مهام اليوم',teamTasksSub:'الفريق كله — متقسمة بالعضو، والمتأخر أحمر',noTasks:'لا توجد تاسكات لليوم',meAdmin:'أنا (الأدمن)',late:'متأخرة',today:'النهاردة',more:'أخرى',renewals:'أقرب تجديدات',under7:'أقل من 7 أيام',allClients:'كل العملاء',noContracts:'لا توجد عقود قريبة',campSummary:'ملخص الحملات',allCamps:'كل الحملات',running:'شغالة',stopped:'واقفة',all:'الكل',noCamps:'لا توجد حملات بعد',calendar:'التقويم',fullCalendar:'التقويم الكامل',meetingToday:'اجتماع النهاردة',daysLeft:'باقي',day:'يوم',noMeet:'لا اجتماعات النهاردة ولا مناسبات قريبة',taskStatus:'حالة المهام',taskStatusSub:'نظرة سريعة على حالة شغل التيم',done:'مكتملة',inProg:'جاري العمل',pending:'قيد الانتظار',overdue:'متأخرة',taskUnit:'تاسك',noTasksReg:'لسه مفيش تاسكات مسجلة',workload:'حمل شغل الفريق',workloadSub:'مين ماسك إيه — عملاء وتاسكات مفتوحة',unassigned:'غير موزع',clientUnit:'عميل',serviceSplit:'العملاء حسب الخدمة',serviceSplitSub:'تقسيمة العملاء على أنواع الخدمات',recent:'آخر نشاط',recentSub:'أحدث العقود والتاسكات المسجلة',contractStarted:'بدأ عقد ',taskAdded:'اتضافت تاسك: ',noActivity:'لسه مفيش نشاط مسجل',member:'عضو',admin:'مسؤول',mbOwner:'الميديا باير',azzrkActive:'أكتيف في أزرق',azzrkNotActive:'مش أكتيف في أزرق',notRegistered:'لسه ما سجلش في عين',registered:'مسجل في عين'},
       en:{newClient:'New client',addClient:'Add new client',logout:'Logout',kpiNew:'New clients to assign',kpiTasks:"Today's tasks",kpiRenew:'Renewals this month',kpiStopped:'Stopped campaigns',newClients:'New clients',newClientsSub:'Not distributed in Azzrk or on 3in',noNew:'No new clients waiting for assignment',assignTo:'Assign to…',needAssign:'Needs assignment',todayTasks:"Today's tasks",teamTasksSub:'Whole team — grouped by member, overdue in red',noTasks:'No tasks for today',meAdmin:'Me (Admin)',late:'Overdue',today:'Today',more:'more',renewals:'Nearest renewals',under7:'under 7 days',allClients:'All clients',noContracts:'No contracts ending soon',campSummary:'Campaigns summary',allCamps:'All campaigns',running:'Running',stopped:'Stopped',all:'Total',noCamps:'No campaigns yet',calendar:'Calendar',fullCalendar:'Full calendar',meetingToday:'Meeting today',daysLeft:'in',day:'days',noMeet:'No meetings today or upcoming occasions',taskStatus:'Task status',taskStatusSub:'Quick look at team work status',done:'Completed',inProg:'In progress',pending:'Pending',overdue:'Overdue',taskUnit:'tasks',noTasksReg:'No tasks recorded yet',workload:'Team workload',workloadSub:'Who holds what — clients and open tasks',unassigned:'Unassigned',clientUnit:'clients',serviceSplit:'Clients by service',serviceSplitSub:'Client split by service type',recent:'Recent activity',recentSub:'Latest contracts and recorded tasks',contractStarted:'Contract started: ',taskAdded:'Task added: ',noActivity:'No activity recorded yet',member:'Member',admin:'Admin',mbOwner:'Media Buyer',azzrkActive:'Active in Azzrk',azzrkNotActive:'Not active in Azzrk',notRegistered:'Not registered on 3in yet',registered:'Registered on 3in'}
     };
     function t(k){ return (KB_I18N[kbLang] && KB_I18N[kbLang][k]) || KB_I18N.ar[k] || k; }
@@ -1243,7 +1243,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
 
 
     // ===== Search / Notifications / Activity / extra i18n =====
-    Object.assign(KB_I18N.ar,{searchPh:'بحث سريع: عميل، تاسك، ميديا باير…',notifications:'التنبيهات',noNotifs:'مفيش تنبيهات',contractEnding:'عقد بيخلص خلال',contractEnded:'عقد خلص من',overdueTask:'تاسك متأخرة',newUnassigned:'عميل جديد محتاج توزيع',clientsLbl:'العملاء',tasksLbl:'التاسكات',noResults:'مفيش نتائج',slackSoon:'لسه هنربط سلاك',settingsSoon:'سيتنج — قريباً',account:'الحساب',accountSub:'بيانات حسابك وتفضيلاتك',emailLbl:'الإيميل',roleLbl:'الدور',nameLbl:'الاسم',prefs:'التفضيلات',langLbl:'اللغة',themeLbl:'المظهر',lightLbl:'لايت',darkLbl:'دارك',security:'الأمان',changePass:'غيّر الباسوورد',changePassTemp:'⚠️ غيّر الباسوورد المؤقت',tempWarn:'لسه بتستخدم الباسوورد المؤقت — غيّره دلوقتي عشان حسابك يبقى بتاعك بس.',passOk:'الباسوورد اتغير خلاص ✅',sessionLbl:'الجلسة',actLogin:'سجل دخول',actClientAdd:'أضاف عميل: ',actClientEdit:'عدّل عميل: ',actClientDel:'حذف عميل: ',actTaskAdd:'أضاف تاسك: ',actTaskEdit:'عدّل تاسك: ',actTaskDel:'حذف تاسك: ',actAssign:'وزّع عميل'});
+    Object.assign(KB_I18N.ar,{searchPh:'بحث سريع: عميل، تاسك، ميديا باير…',notifications:'التنبيهات',noNotifs:'مفيش تنبيهات',contractEnding:'عقد بيخلص خلال',contractEnded:'عقد خلص من',overdueTask:'تاسك متأخرة',newUnassigned:'عميل جديد محتاج توزيع',clientsLbl:'العملاء',tasksLbl:'المهام',noResults:'مفيش نتائج',slackSoon:'لسه هنربط المحادثات',settingsSoon:'الإعدادات — قريباً',account:'الحساب',accountSub:'بيانات حسابك وتفضيلاتك',emailLbl:'الإيميل',roleLbl:'الدور',nameLbl:'الاسم',prefs:'التفضيلات',langLbl:'اللغة',themeLbl:'المظهر',lightLbl:'فاتح',darkLbl:'غامق',security:'الأمان',changePass:'غيّر كلمة السر',changePassTemp:'⚠️ غيّر الباسوورد المؤقت',tempWarn:'لسه بتستخدم الباسوورد المؤقت — غيّره دلوقتي عشان حسابك يبقى بتاعك بس.',passOk:'الباسوورد اتغير خلاص ✅',sessionLbl:'الجلسة',actLogin:'سجل دخول',actClientAdd:'أضاف عميل: ',actClientEdit:'عدّل عميل: ',actClientDel:'حذف عميل: ',actTaskAdd:'أضاف تاسك: ',actTaskEdit:'عدّل تاسك: ',actTaskDel:'حذف تاسك: ',actAssign:'وزّع عميل'});
     Object.assign(KB_I18N.en,{searchPh:'Quick search: client, task, media buyer…',notifications:'Notifications',noNotifs:'No notifications',contractEnding:'contract ends in',contractEnded:'contract ended',overdueTask:'Overdue task',newUnassigned:'New client needs assignment',clientsLbl:'Clients',tasksLbl:'Tasks',noResults:'No results',slackSoon:'Slack connection coming soon',settingsSoon:'Settings — coming soon',account:'Account',accountSub:'Your account details and preferences',emailLbl:'Email',roleLbl:'Role',nameLbl:'Name',prefs:'Preferences',langLbl:'Language',themeLbl:'Appearance',lightLbl:'Light',darkLbl:'Dark',security:'Security',changePass:'Change password',changePassTemp:'⚠️ Change temporary password',tempWarn:'You are still using the temporary password — change it now so the account is only yours.',passOk:'Password already changed ✅',sessionLbl:'Session',actLogin:'Signed in',actClientAdd:'Added client: ',actClientEdit:'Edited client: ',actClientDel:'Deleted client: ',actTaskAdd:'Added task: ',actTaskEdit:'Edited task: ',actTaskDel:'Deleted task: ',actAssign:'Assigned a client'});
     Object.assign(KB_I18N.ar,{health:'الصحة',healthGood:'كويسة',healthWatch:'محتاجة متابعة',healthRisk:'في خطر',healthUnknown:'غير معروفة',hContractRed:'العقد بيخلص خلال أقل من 7 أيام',hContractOrange:'العقد بيخلص خلال 30 يوم',hContractOk:'العقد لسه فيه وقت',hContractNone:'مفيش تاريخ نهاية عقد',hOverdue:'تاسكات متأخرة',hCampRunning:'في حملة شغالة',hCampPaused:'الحملات واقفة ومفيش حاجة شغالة',hCampNone:'مفيش بيانات حملات',hNotActive:'مش أكتيف في أزرق',decisions:'محتاج قرارك النهاردة',decisionsSub:'الاستثناءات بس — اللي محتاج تدخلك',decisionsEmpty:'كله تمام ✅ مفيش حاجة محتاجة قرارك النهاردة',leastLoaded:'الأقل حملًا',suggested:'المقترح',overdueBy:'تاسكات متأخرة عند',redHealth:'عميل صحته حمرا'});
     Object.assign(KB_I18N.en,{health:'Health',healthGood:'Good',healthWatch:'Needs attention',healthRisk:'At risk',healthUnknown:'Unknown',hContractRed:'Contract ends in under 7 days',hContractOrange:'Contract ends within 30 days',hContractOk:'Contract has time left',hContractNone:'No contract end date',hOverdue:'overdue tasks',hCampRunning:'A campaign is running',hCampPaused:'Campaigns paused, none running',hCampNone:'No campaign data',hNotActive:'Not active in Azzrk',decisions:'Needs your decision today',decisionsSub:'Exceptions only — what needs your input',decisionsEmpty:'All good ✅ Nothing needs your decision today',leastLoaded:'Least loaded',suggested:'Suggested',overdueBy:'Overdue tasks with',redHealth:'Client health is red'});
@@ -1290,7 +1290,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     window.kbSearchInput=kbSearchInput;
     document.addEventListener('click',e=>{ ['kbSearchResults','kbBellPanel'].forEach(id=>{ const el=document.getElementById(id); if(el && !el.contains(e.target) && e.target.id!=='kbSearchInput' && e.target.id!=='kbBellBtn' && !e.target.closest('#kbBellBtn')) el.classList.add('hidden'); }); });
     // EN DOM translation for remaining sections (labels only; client data untouched as dictionary is label phrases)
-    const KB_EN_DICT=[['العملاء الأكتيف','Active clients'],['تاسكات اليوم','Today tasks'],['لا توجد تاسكات','No tasks'],['إجمالي العملاء النشطين','Total active clients'],['عقود تنتهي خلال الشهر','Contracts ending this month'],['منتهي','Expired'],['باقي','in'],['يوم','days'],['بحث عن عميل','Search clients'],['كل العملاء','All clients'],['تفاصيل العميل','Client details'],['الحملات','Campaigns'],['حملة','Campaign'],['شغالة','Running'],['موقوفة','Paused'],['مسودة','Draft'],['الميزانية','Budget'],['المصروف','Spend'],['لا توجد حملات','No campaigns'],['التاسكات','Tasks'],['مهمة سريعة','Quick task'],['إضافة مهمة','Add task'],['مكتملة','Completed'],['جاري العمل','In progress'],['قيد الانتظار','Pending'],['متأخرة','Overdue'],['الكاليندر','Calendar'],['يوم','Day'],['أسبوع','Week'],['شهر','Month'],['اجتماع','Meeting'],['الاجتماعات','Meetings'],['اجتماع جديد','New meeting'],['لا توجد اجتماعات','No meetings'],['التقارير','Reports'],['تقرير أسبوعي','Weekly report'],['تقرير شهري','Monthly report'],['لا توجد تقارير','No reports'],['الممبرز','Members'],['العملاء','Clients'],['حفظ','Save'],['إلغاء','Cancel'],['حذف','Delete'],['تعديل','Edit'],['إضافة','Add'],['جديد','New'],['الكل','All'],['الحالة','Status'],['الخدمة','Service'],['بداية العقد','Contract start'],['نهاية العقد','Contract end'],['العقد','Contract'],['الباقة','Package'],['المنصة','Platform'],['تاريخ البدء','Start date'],['تاريخ الانتهاء','End date'],['العنوان','Title'],['الوصف','Description'],['ملاحظات','Notes'],['إغلاق','Close'],['بحث','Search'],['تصفية','Filter'],['عرض الكل','View all'],['قريباً','Coming soon'],['إعدادات','Settings'],['النسخ الاحتياطي','Backup'],['سلاسل المهام','Task chains'],['عميل جديد','New client'],['إضافة عميل جديد','Add new client'],['لا يوجد','None'],['غير موزع','Unassigned'],['الميديا باير','Media Buyer'],['أكتيف في أزرق','Active in Azzrk'],['مش أكتيف في أزرق','Not active in Azzrk'],['درايف','Drive'],['المجلدات','Folders'],['البريف','Brief'],['التصميمات','Creatives'],['العقود','Contracts'],['المنتجات','Products'],['أخرى','Other'],['مناسبات سعودية','Saudi occasions'],['انتهاء عقد','Contract end'],['اليوم','Today'],['غداً','Tomorrow'],['أمس','Yesterday']];
+    const KB_EN_DICT=[['العملاء الأكتيف','Active clients'],['تاسكات اليوم','Today tasks'],['لا توجد تاسكات','No tasks'],['إجمالي العملاء النشطين','Total active clients'],['عقود تنتهي خلال الشهر','Contracts ending this month'],['منتهي','Expired'],['باقي','in'],['يوم','days'],['بحث عن عميل','Search clients'],['كل العملاء','All clients'],['تفاصيل العميل','Client details'],['الحملات','Campaigns'],['حملة','Campaign'],['شغالة','Running'],['موقوفة','Paused'],['مسودة','Draft'],['الميزانية','Budget'],['المصروف','Spend'],['لا توجد حملات','No campaigns'],['التاسكات','Tasks'],['مهمة سريعة','Quick task'],['إضافة مهمة','Add task'],['مكتملة','Completed'],['جاري العمل','In progress'],['قيد الانتظار','Pending'],['متأخرة','Overdue'],['الكاليندر','Calendar'],['يوم','Day'],['أسبوع','Week'],['شهر','Month'],['اجتماع','Meeting'],['الاجتماعات','Meetings'],['اجتماع جديد','New meeting'],['لا توجد اجتماعات','No meetings'],['التقارير','Reports'],['تقرير أسبوعي','Weekly report'],['تقرير شهري','Monthly report'],['لا توجد تقارير','No reports'],['الأعضاء','Members'],['العملاء','Clients'],['حفظ','Save'],['إلغاء','Cancel'],['حذف','Delete'],['تعديل','Edit'],['إضافة','Add'],['جديد','New'],['الكل','All'],['الحالة','Status'],['الخدمة','Service'],['بداية العقد','Contract start'],['نهاية العقد','Contract end'],['العقد','Contract'],['الباقة','Package'],['المنصة','Platform'],['تاريخ البدء','Start date'],['تاريخ الانتهاء','End date'],['العنوان','Title'],['الوصف','Description'],['ملاحظات','Notes'],['إغلاق','Close'],['بحث','Search'],['تصفية','Filter'],['عرض الكل','View all'],['قريباً','Coming soon'],['إعدادات','Settings'],['النسخ الاحتياطي','Backup'],['سلاسل المهام','Task chains'],['عميل جديد','New client'],['إضافة عميل جديد','Add new client'],['لا يوجد','None'],['غير موزع','Unassigned'],['الميديا باير','Media Buyer'],['أكتيف في أزرق','Active in Azzrk'],['مش أكتيف في أزرق','Not active in Azzrk'],['درايف','Drive'],['المجلدات','Folders'],['البريف','Brief'],['التصميمات','Creatives'],['العقود','Contracts'],['المنتجات','Products'],['أخرى','Other'],['مناسبات سعودية','Saudi occasions'],['انتهاء عقد','Contract end'],['اليوم','Today'],['غداً','Tomorrow'],['أمس','Yesterday']];
     function kbTranslateDom(root){
       if(kbLang!=='en'||!root) return;
       const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -1363,7 +1363,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     }
     const SECTIONS = [
       {
-        id: 'overview', labelEn: 'Overview', num: '1', label: 'الأوفر فيو', subtitle: 'الشاشة الرئيسية — تاسكات اليوم، العملاء الأكتيف، Camp.، Calendar',
+        id: 'overview', labelEn: 'Overview', num: '1', label: 'النظرة العامة', subtitle: 'الشاشة الرئيسية — مهام اليوم والعملاء والحملات والتقويم',
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>'
       },
       {
@@ -1371,7 +1371,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656-.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>'
       },
       {
-        id: 'members', labelEn: 'Members', num: '•', label: 'الممبرز', subtitle: 'أعضاء التيم وعملاء كل واحد', adminOnly: true,
+        id: 'members', labelEn: 'Members', num: '•', label: 'الأعضاء', subtitle: 'أعضاء التيم وعملاء كل واحد', adminOnly: true,
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>'
       },
       {
@@ -1379,15 +1379,15 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/>'
       },
       {
-        id: 'tasks', labelEn: 'Tasks', num: '4', label: 'التاسكات', subtitle: 'سلاسل VIP و Drop التلقائية والمهام السريعة للعملاء',
+        id: 'tasks', labelEn: 'Tasks', num: '4', label: 'المهام', subtitle: 'سلاسل VIP و Drop التلقائية والمهام السريعة للعملاء',
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>'
       },
       {
-        id: 'slack', labelEn: 'Slack', num: '•', label: 'اسلاك', subtitle: 'لسه هنربط سلاك', adminOnly: true,
+        id: 'slack', labelEn: 'Slack', num: '•', label: 'المحادثات', subtitle: 'لسه هنربط المحادثات', adminOnly: true,
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>'
       },
       {
-        id: 'calendar', labelEn: 'Calendar', num: '5', label: 'كاليندر', subtitle: 'عرض يومي وأسبوعي وشهري و Gantt للمهام والعقود والاجتماعات والمناسبات السعودية',
+        id: 'calendar', labelEn: 'Calendar', num: '5', label: 'التقويم', subtitle: 'عرض يومي وأسبوعي وشهري و Gantt للمهام والعقود والاجتماعات والمناسبات السعودية',
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>'
       },
       {
@@ -1399,11 +1399,11 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>'
       },
       {
-        id: 'settings', labelEn: 'Settings', num: '•', label: 'سيتنج', subtitle: 'حسابك وتفضيلاتك',
+        id: 'settings', labelEn: 'Settings', num: '•', label: 'الإعدادات', subtitle: 'حسابك وتفضيلاتك',
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>'
       },
       {
-        id: 'admin', labelEn: 'Admin', num: '8', label: 'ادمن', subtitle: 'إعدادات النظام، سلاسل المهام والنسخ الاحتياطي', adminOnly: true,
+        id: 'admin', labelEn: 'Admin', num: '8', label: 'الإدارة', subtitle: 'إعدادات النظام، سلاسل المهام والنسخ الاحتياطي', adminOnly: true,
         icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>'
       }
     ];
@@ -1513,7 +1513,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     function renderAdminKpiStrip(d) {
       const cards = [
         { icon: '◉', label: t('kpiNew'), val: d.fresh.length, section: 'clients', alert: d.fresh.length > 0 },
-        { icon: '☑', label: t('kpiTasks'), val: d.items.length, section: 'tasks', alert: d.items.some(t => t.due < d.today) },
+        { icon: '☑', label: t('kpiTasks'), val: d.items.filter(x=>x.due<d.today).length, section: 'tasks', alert: d.items.some(t => t.due < d.today) },
         { icon: '↻', label: t('kpiRenew'), val: d.renewalsMonth.length, section: 'clients', alert: false },
         { icon: '⚠', label: t('kpiStopped'), val: d.stopped.length, section: 'campaigns', alert: d.stopped.length > 0 }
       ];
@@ -1544,7 +1544,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         if (h.level === 'red') rows.push({ sev: 3, html: `<button type="button" onclick="navigate('clients', { clientId: '${c.id}' })" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] flex items-center justify-between gap-2 cursor-pointer text-start"><span class="flex items-center gap-2 min-w-0">${kbHealthDot(c)}<span class="text-sm truncate"><b>${esc(c.name)}</b> — ${esc(h.reasons.join(' • '))}</span></span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">${t('healthRisk')}</span></button>` });
       });
       rows.sort((a, b) => b.sev - a.sev);
-      return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden">${kbJiraHead('⚡ ' + t('decisions'), t('decisionsSub'))}
+      return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden" style="border:2px solid var(--error)">${kbJiraHead('🔴 ' + t('decisions'), t('decisionsSub'))}
         <div class="p-3 space-y-1.5 flex-1 min-h-0 overflow-y-auto kb-scroll">${rows.length ? rows.map(r => r.html).join('') : `<div class="py-4 text-center text-sm font-bold" style="color: var(--success)">${t('decisionsEmpty')}</div>`}</div></section>`;
     }
     function renderBoxNewClients(d, sizeClass = 'kb-admin-main-box') {
@@ -1711,7 +1711,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         const mine = state.clients.filter(c => c.ownerId === pr.id).length;
         return `<div class="p-3 rounded-xl border border-[var(--border)] flex items-center justify-between"><span class="font-bold text-sm">${esc(pr.display_name || pr.email)}</span><span class="text-xs text-[var(--muted-foreground)]">${pr.role === 'admin' ? t('admin') : t('member')} • ${mine} ${t('clientUnit')}</span></div>`;
       }).join('');
-      return `<section dir="${kbDir()}" class="kb-surface rounded-2xl p-4 space-y-2"><h2 class="font-bold">${kbLang === 'en' ? 'Members' : 'الممبرز'}</h2>${mbRows}${otherRows}</section>`;
+      return `<section dir="${kbDir()}" class="kb-surface rounded-2xl p-4 space-y-2"><h2 class="font-bold">${kbLang === 'en' ? 'Members' : 'الأعضاء'}</h2>${mbRows}${otherRows}</section>`;
     }
     function renderSlackPlaceholder() { return `<section dir="${kbDir()}" class="kb-surface rounded-2xl p-8 text-center text-sm text-[var(--muted-foreground)]">${t('slackSoon')}</section>`; }
     function kbMeProfile(){ return kbProfiles.find(x => x.id === kbUserId) || null; }
@@ -1744,6 +1744,34 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         </div>
       </section>`;
     }
+
+    function kbBox(title, sub, body, extra='') { return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden" ${extra}>${kbJiraHead(title,sub)}<div class="p-3 overflow-y-auto kb-scroll space-y-2">${body}</div></section>`; }
+    function renderBoxMyTasks(d) {
+      const mine = state.liveTasks.filter(x=>!x.done);
+      return kbBox('مهامي','أي مهمة تضيفها من غير وقت', `<form onsubmit="handleAddLiveTask(event)" class="flex gap-2"><input id="liveTaskInput" type="text" placeholder="أضف مهمة..." class="kb-input flex-1 min-w-0" required><button class="px-3 rounded-xl text-white text-sm font-bold" style="background:var(--primary)">إضافة</button></form>` + (mine.length?mine.map(x=>`<label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border)] text-sm"><input type="checkbox" onchange="toggleLiveTask('${x.id}')" class="accent-[var(--primary)]"><span class="truncate">${esc(x.title)}</span></label>`).join(''):'<div class="kb-admin-empty">لا توجد مهام</div>'));
+    }
+    function renderBoxTeam(d) {
+      const rows = KB_MB_MEMBERS.map(name=>{ const mine=state.clients.filter(c=>c.mbOwner===name); const camps=mine.flatMap(c=>c.campaigns||[]); const dot=camps.some(x=>x.status==='Paused'||x.status==='Ended')?'var(--error)':camps.some(x=>x.status==='Active')?'#16a34a':'transparent'; return `<div class="flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border)]"><span class="font-bold text-sm flex items-center gap-2"><span class="w-3 h-3 rounded-full border border-[var(--border)]" style="background:${dot}"></span>${esc(name)}</span><span class="text-xs text-[var(--muted-foreground)]">${mine.length} عميل</span></div>`; }).join('');
+      return kbBox('الفريق','الاسم وعدد العملاء وحالة الحملات', rows + '<p class="text-[11px] text-[var(--muted-foreground)]">أخضر: حملة شغالة • أحمر: حملة فيها مشكلة • شفاف: لا توجد حملات شغالة</p>');
+    }
+    function renderBoxRenewSoon(d) {
+      const rows=d.redRenewals.map(c=>{const info=getContractInfo(c);return `<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-start cursor-pointer" style="border-color:var(--error)"><span class="font-bold text-sm truncate">${esc(c.name)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">${esc(info.label)}</span></button>`;}).join('');
+      return kbBox('عملاء قربوا يجددوا','آخر 7 أيام في انتهاء العقد', rows||'<div class="kb-admin-empty">لا يوجد عملاء في آخر 7 أيام</div>');
+    }
+    function renderBoxUnassigned(d) {
+      const rows=d.fresh.map(c=>`<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-start cursor-pointer" style="border-color:var(--error);background:color-mix(in srgb,var(--error) 6%,var(--card))"><span class="font-bold text-sm truncate">${esc(c.name)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">مش متوزع</span></button>`).join('');
+      return kbBox('عملاء مش متوزعين','محتاجين توزيع', rows||'<div class="kb-admin-empty">الكل متوزع</div>', 'style="border:2px solid var(--error)"');
+    }
+    function renderBoxCampaignsSmall(d) {
+      const broken=d.allCampaigns.filter(c=>c.status==='Ended').length;
+      const body=`<div class="grid grid-cols-4 gap-2 text-center text-xs">${[['شغالة',d.running.length],['واقفة',d.stopped.length],['عطل',broken],['الكل',d.allCampaigns.length]].map(x=>`<div class="p-2 rounded-lg border border-[var(--border)]"><div class="text-lg font-bold">${x[1]}</div>${x[0]}</div>`).join('')}</div>` + d.running.map(c=>`<div class="px-3 py-2 rounded-xl border border-[var(--border)] text-sm truncate">🟢 <b>${esc(c.clientName)}</b> — ${esc(c.name||c.platform)}</div>`).join('');
+      return kbBox('الحملات','ملخص سريع', body||'<div class="kb-admin-empty">لا توجد حملات</div>');
+    }
+    function renderBoxCampaignsDetails(d) {
+      const cols=['العميل','الحملة','المنصة','الهدف','الميزانية','المصروف','CTR','ATC'];
+      const body=d.running.length?`<div class="overflow-x-auto"><table class="w-full text-xs" style="border-collapse:collapse"><thead><tr>${cols.map(c=>`<th class="p-2 border-b border-[var(--border)] text-start">${c}</th>`).join('')}</tr></thead><tbody>${d.running.map(c=>`<tr>${[c.clientName,c.name||'',c.platform||'',c.objective||'—',c.budget||'—',c.spent||'—',c.ctr??'—',c.atc??c.addToCart??'—'].map(v=>`<td class="p-2 border-b border-[var(--border)] whitespace-nowrap">${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="text-[11px] text-[var(--muted-foreground)]">CTR وATC يظهروا لما بيانات الحملة توصل من المنصة.</p>`:'<div class="kb-admin-empty">لا توجد حملات شغالة</div>';
+      return kbBox('تفاصيل الحملات الشغالة','أعمدة حسب بيانات كل حملة', body);
+    }
     function renderOverview() {
       if (kbRole === 'admin') {
         const d = kbAdminData();
@@ -1752,21 +1780,21 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
           ${renderAdminKpiStrip(d)}
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             ${renderBoxDecisions(d)}
+            ${renderBoxMyTasks(d)}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
             ${renderBoxTeamTasks(d)}
+            ${renderBoxTeam(d)}
+            ${renderBoxRenewSoon(d)}
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-            ${renderBoxStatusDonut(d)}
-            ${renderBoxWorkload(d)}
-            ${renderBoxNewClients(d, 'kb-admin-main-box')}
+            ${renderBoxUnassigned(d)}
+            ${renderBoxCampaignsSmall(d)}
+            ${renderBoxCampaignsDetails(d)}
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             ${renderBoxOverviewCalendar('kb-admin-main-box')}
-            ${renderBoxNearestRenewals(d, 'kb-admin-main-box')}
             ${renderBoxRecentActivity(d, 'kb-admin-main-box')}
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-            ${renderBoxCampaignsSummary(d)}
-            ${renderBoxServiceSplit(d, 'kb-admin-main-box')}
           </div>
         </div>`;
       }
@@ -2105,7 +2133,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         <section id="boxOverviewCalendar" dir="rtl" class="kb-surface kb-quad-box ${extraClass} rounded-2xl overflow-hidden">
           <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2 shrink-0">
             <div class="min-w-0">
-              <h2 class="font-bold text-sm sm:text-[15px] leading-tight">Calendar</h2>
+              <h2 class="font-bold text-sm sm:text-[15px] leading-tight">التقويم</h2>
               <p class="text-xs text-[var(--muted-foreground)] truncate">المواعيد، الاجتماعات والمناسبات السعودية (اضغط أي يوم للتفاصيل)</p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -2128,7 +2156,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                 ${cells.map(iso => {
                   if (!iso) return `<div class="h-7"></div>`;
                   const dayMeets = state.meetings.filter(mt => mt.date === iso).sort((a, b) => meetingSortKey(a).localeCompare(meetingSortKey(b)));
-                  const dayEnds = state.clients.filter(cl => cl.contractEnd === iso);
+                  const dayEnds = state.clients.filter(cl => cl.contractEnd === iso); const dayDecision = dayEnds.length || state.tasks.some(x=>x.status!=='done'&&x.endDate===iso&&iso<=today);
                   const dayOccs = getOccasionsOnDate(iso);
                   const isToday = iso === today;
                   const dayNum = Number(iso.split('-')[2]);
@@ -2141,7 +2169,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                   return `
                     <button type="button" data-cal-day="${iso}" onclick="navigate('calendar', { calendarDate: '${iso}', calendarView: 'day' })"
                       title="${esc(tipParts.join(' • '))}"
-                      class="h-7 rounded-lg border text-xs flex flex-col items-center justify-center leading-none cursor-pointer transition-colors ${isToday ? 'border-[var(--primary)] kb-badge-primary font-bold' : 'border-[var(--border)] kb-row-hover'}">
+                      class="h-7 rounded-lg border text-xs flex flex-col items-center justify-center leading-none cursor-pointer transition-colors ${dayDecision ? 'font-bold text-white' : isToday ? 'border-[var(--primary)] kb-badge-primary font-bold' : 'border-[var(--border)] kb-row-hover'}" ${dayDecision ? 'style="background:var(--error);border-color:var(--error)"' : ''}">
                       <span>${dayNum}</span>
                       ${(dayEnds.length || dayMeets.length || dayOccs.length) ? `
                         <span class="flex items-center gap-0.5 mt-0.5">
@@ -5188,7 +5216,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       const lb = document.getElementById('kbLangBtn'); if (lb) lb.textContent = kbLang === 'en' ? '🌐 عربي' : '🌐 EN'; kbApplyTheme();
       const ncl = document.getElementById('kbNewClientLbl'); if (ncl) ncl.textContent = t('newClient');
       const acl = document.getElementById('kbAddClientLbl'); if (acl) acl.textContent = t('addClient');
-      document.getElementById('pageTitle').textContent = kbLang === 'en' ? (sec.labelEn || sec.label) : (isAdminOverview ? 'Overview' : sec.label);
+      document.getElementById('pageTitle').textContent = kbLang === 'en' ? (sec.labelEn || sec.label) : (isAdminOverview ? 'النظرة العامة' : sec.label);
       const subtitleEl = document.getElementById('pageSubtitle');
       subtitleEl.textContent = (isAdminOverview || kbLang === 'en') ? '' : sec.subtitle;
       subtitleEl.style.display = (isAdminOverview || kbLang === 'en') ? 'none' : '';
