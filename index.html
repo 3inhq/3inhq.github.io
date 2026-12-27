@@ -238,7 +238,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
 .kb-jira-head h2{color:#0b1f3a} html.kb-dark .kb-jira-head h2{color:#e5eaf3}
 .kb-kpi-card{border-top:3px solid var(--primary)} .kb-kpi-card:nth-child(2){border-top-color:var(--error)} .kb-kpi-card:nth-child(3){border-top-color:var(--warning)} .kb-kpi-card:nth-child(4){border-top-color:#0b1f3a}
 .kb-kpi-icon{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);border-radius:10px;padding:6px 9px}
-</style></head>
+</style><style>.kb-client-card-trial{filter:grayscale(1);opacity:.72;background:color-mix(in srgb,var(--foreground) 5%,var(--card))!important}</style></head>
 <body class="bg-[var(--background)] text-[var(--foreground)]">
   <!-- Outer shell dir="ltr": Fixed LEFT Sidebar + RIGHT Main Screen -->
   <div id="app" dir="ltr" class="min-h-screen flex">
@@ -1703,15 +1703,53 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       return `<section dir="${kbDir()}" class="kb-jira-card ${sizeClass} overflow-hidden">${kbJiraHead(t('recent'),t('recentSub'))}
         <div class="p-3 overflow-y-auto kb-scroll space-y-2">${ev.length?ev.slice(0,8).map(e=>`<div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-[var(--border)]"><span class="text-sm truncate">${esc(e.text)}</span><span class="text-xs text-[var(--muted-foreground)] shrink-0">${esc(e.date)}</span></div>`).join(''):'<div class="kb-admin-empty">'+t('noActivity')+'</div>'}</div></section>`;
     }
+
+    function kbCustomMembers(){ try{return JSON.parse(localStorage.getItem('kb_custom_members')||'[]')}catch(e){return[]} }
+    function kbSaveCustomMembers(a){ localStorage.setItem('kb_custom_members',JSON.stringify(a)); }
+    function kbHiddenMembers(){ try{return JSON.parse(localStorage.getItem('kb_hidden_members')||'[]')}catch(e){return[]} }
+    function openAddMemberModal(editName){
+      const custom=kbCustomMembers(); const cur=custom.find(x=>x.name===editName)||{name:editName||'',email:'',role:'ميديا باير'};
+      openModal(`<div class="p-5 space-y-3" dir="rtl"><h3 class="font-bold">${editName?'تعديل عضو':'إضافة عضو'}</h3>
+      <input id="kbMemberName" class="kb-input w-full" placeholder="الاسم" value="${esc(cur.name)}">
+      <input id="kbMemberEmail" class="kb-input w-full" placeholder="البريد الإلكتروني" value="${esc(cur.email||'')}">
+      <input id="kbMemberRole" class="kb-input w-full" placeholder="الدور" value="${esc(cur.role||'ميديا باير')}">
+      <div class="flex gap-2"><button class="kb-btn-primary px-4 py-2 text-xs" onclick="saveMember('${esc(editName||'')}')">حفظ</button><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="closeModal()">إلغاء</button></div></div>`);
+    }
+    function saveMember(oldName){
+      const name=document.getElementById('kbMemberName').value.trim(); if(!name) return;
+      const email=document.getElementById('kbMemberEmail').value.trim(); const role=document.getElementById('kbMemberRole').value.trim();
+      let a=kbCustomMembers().filter(x=>x.name!==oldName && x.name!==name); a.push({name,email,role}); kbSaveCustomMembers(a);
+      if(oldName && oldName!==name){ const h=kbHiddenMembers(); if(!h.includes(oldName)){h.push(oldName);localStorage.setItem('kb_hidden_members',JSON.stringify(h));} }
+      closeModal(); render(); showToast('تم حفظ العضو');
+    }
+    function deleteMember(name){
+      if(!confirm('حذف العضو '+name+' من القائمة؟')) return;
+      kbSaveCustomMembers(kbCustomMembers().filter(x=>x.name!==name));
+      const h=kbHiddenMembers(); if(!h.includes(name)){h.push(name);localStorage.setItem('kb_hidden_members',JSON.stringify(h));}
+      render(); showToast('تم حذف العضو من القائمة');
+    }
+    function openTrackingModal(clientId){
+      const c=getClient(clientId); if(!c) return; const tr=c.tracking||{}; const mc=getMetaConnection(clientId);
+      const field=(id,label,val)=>`<label class="block text-xs font-bold">${label}<input id="${id}" class="kb-input w-full mt-1" dir="ltr" value="${esc(val||'')}"></label>`;
+      openModal(`<div class="p-5 space-y-3" dir="rtl"><h3 class="font-bold">التتبع — ${esc(c.name)}</h3>
+      <div class="p-3 rounded-xl border border-[var(--border)] text-xs flex items-center justify-between"><span>${mc?'Meta متصل ✓':'Meta غير مربوط'}</span><button class="kb-btn-secondary px-3 py-1.5 text-xs" onclick="openMetaConnectModal('${c.id}')">${mc?'إعادة الربط':'ربط Meta'}</button></div>
+      ${field('trPixel','Meta Pixel ID',tr.pixelId||c.pixelId)}${field('trGtm','Google Tag Manager ID',tr.gtmId)}${field('trGa4','GA4 Measurement ID',tr.ga4Id)}${field('trClarity','Microsoft Clarity ID',tr.clarityId)}${field('trSnap','Snapchat Pixel ID',tr.snapPixelId)}${field('trTiktok','TikTok Pixel ID',tr.tiktokPixelId)}
+      <div class="flex gap-2"><button class="kb-btn-primary px-4 py-2 text-xs" onclick="saveTracking('${c.id}')">حفظ التتبع</button><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="closeModal()">إغلاق</button></div></div>`);
+    }
+    function saveTracking(clientId){
+      const c=getClient(clientId); if(!c) return;
+      c.tracking={pixelId:document.getElementById('trPixel').value.trim(),gtmId:document.getElementById('trGtm').value.trim(),ga4Id:document.getElementById('trGa4').value.trim(),clarityId:document.getElementById('trClarity').value.trim(),snapPixelId:document.getElementById('trSnap').value.trim(),tiktokPixelId:document.getElementById('trTiktok').value.trim()};
+      saveState(); closeModal(); render(); showToast('تم حفظ بيانات التتبع');
+    }
     function renderMembersPlaceholder() {
       state.clients.forEach(kbApplyAzzrk);
       const matchedProfileIds = new Set();
-      const mbRows = KB_MB_MEMBERS.map(name => {
+      const hidden=kbHiddenMembers(); const allNames=[...KB_MB_MEMBERS.filter(n=>!hidden.includes(n)), ...kbCustomMembers().map(x=>x.name).filter(n=>!KB_MB_MEMBERS.includes(n))]; const mbRows = allNames.map(name => {
         const mine = state.clients.filter(c => c.mbOwner === name);
         const nameTokens = kbNormAr(name).split(' ');
         const pr = kbProfiles.find(x => x.role !== 'admin' && nameTokens.filter(tok => kbNormAr(x.display_name || '').split(' ').includes(tok)).length >= 2);
         if (pr) matchedProfileIds.add(pr.id);
-        return `<div class="p-3 rounded-xl border border-[var(--border)] space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-bold text-sm">${esc(name)}</span><span class="text-xs text-[var(--muted-foreground)]">${t('mbOwner')} • ${mine.length} ${t('clientUnit')} • ${pr ? t('registered') : t('notRegistered')}</span></div>${mine.length ? `<div class="text-xs text-[var(--muted-foreground)]">${mine.map(c=>esc(c.name)).join(' • ')}</div>` : ''}</div>`;
+        return `<div class="p-3 rounded-xl border border-[var(--border)] space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-bold text-sm">${esc(name)}</span><span class="flex items-center gap-2"><span class="text-xs text-[var(--muted-foreground)]">${t('mbOwner')} • ${mine.length} ${t('clientUnit')} • ${pr ? t('registered') : t('notRegistered')}</span><button class="kb-btn-secondary px-2 py-1 text-xs" onclick="openAddMemberModal('${esc(name)}')">تعديل</button><button class="kb-btn-secondary px-2 py-1 text-xs" style="color:var(--error)" onclick="deleteMember('${esc(name)}')">حذف</button></span></div>${mine.length ? `<div class="text-xs text-[var(--muted-foreground)]">${mine.map(c=>esc(c.name)).join(' • ')}</div>` : ''}</div>`;
       }).join('');
       const otherRows = kbProfiles.filter(pr => !matchedProfileIds.has(pr.id)).map(pr => {
         const mine = state.clients.filter(c => c.ownerId === pr.id).length;
@@ -2560,7 +2598,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                 const expired = isClientExpired(c);
                 const endsThisMonth = isContractEndingThisMonth(c);
                 const pkgs = c.packages || [];
-                const cardSeverityClass = (expired || info.severity === 'danger')
+                const isTrial = !c.accountId; const cardSeverityClass = isTrial ? 'kb-client-card-trial' : (expired || info.severity === 'danger')
                   ? 'kb-client-card-danger'
                   : (endsThisMonth || info.severity === 'warning')
                     ? 'kb-client-card-warning'
@@ -2574,7 +2612,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                         <div class="flex items-start justify-between gap-2.5">
                           <div class="flex flex-wrap items-center gap-1.5 min-w-0">
                             <h3 class="font-extrabold text-[17px] leading-snug tracking-tight">${esc(c.name)}</h3>
-                            ${c.isTest ? `<span data-test-badge class="text-[11px] font-extrabold px-2 py-0.5 rounded-full kb-badge-warning shrink-0">تيست / TEST</span>` : ''}
+                            ${isTrial ? `<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full kb-badge-muted shrink-0">عميل تجريبي</span>` : ''}
                           </div>
                           <span data-status-badge class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${expired ? 'kb-badge-error' : 'kb-badge-success'}">${expired ? 'منتهي' : 'نشط'}</span>
                         </div>
@@ -2693,9 +2731,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                     <!-- 5. Actions -->
                     <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--border)]">
                       <button type="button" onclick="navigate('clients', { clientId: '${c.id}' })" class="kb-btn-primary flex-1 py-2.5 text-xs cursor-pointer">فتح ملف العميل</button>
-                      ${!getMetaConnection(c.id) ? `
-                        <button type="button" data-meta-connect="${esc(c.id)}" onclick="openMetaConnectModal('${c.id}')" style="background: color-mix(in srgb, var(--link) 14%, var(--card)); color: var(--link); border: 1px solid color-mix(in srgb, var(--link) 38%, transparent);" class="px-3 py-2.5 rounded-[10px] text-xs font-bold cursor-pointer transition-opacity hover:opacity-90">ربط Meta</button>
-                      ` : ''}
+<button type="button" onclick="openTrackingModal('${c.id}')" style="background: color-mix(in srgb, var(--link) 14%, var(--card)); color: var(--link); border: 1px solid color-mix(in srgb, var(--link) 38%, transparent);" class="px-3 py-2.5 rounded-[10px] text-xs font-bold cursor-pointer transition-opacity hover:opacity-90">التتبع</button>
                       <button type="button" onclick="openStartBriefModal('${c.id}')" class="kb-btn-secondary px-3 py-2.5 text-xs cursor-pointer">+ سلسلة مهام</button>
                     </div>
                   </article>
@@ -5268,6 +5304,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       document.getElementById('todayPill').textContent = formatDateFullAr(localTodayStr());
 
       const main = document.getElementById('mainContent');
+      const isMembers=currentSection==='members'; const nl=document.getElementById('kbNewClientLbl'); if(nl){nl.textContent=isMembers?'عضو جديد':'عميل جديد'; nl.parentElement.onclick=isMembers?()=>openAddMemberModal():()=>openAddClientModal();} const al=document.getElementById('kbAddClientLbl'); if(al){al.textContent=isMembers?'إضافة عضو جديد':'إضافة عميل جديد'; al.parentElement.onclick=isMembers?()=>openAddMemberModal():()=>openAddClientModal();}
       if (currentSection === 'overview') main.innerHTML = renderOverview();
       else if (currentSection === 'clients') main.innerHTML = renderClients();
       else if (currentSection === 'campaigns') main.innerHTML = renderCampaigns();
