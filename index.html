@@ -1730,10 +1730,13 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     }
     function openTrackingModal(clientId){
       const c=getClient(clientId); if(!c) return; const tr=c.tracking||{}; const mc=getMetaConnection(clientId);
+      const card=(title,status,action,fields)=>`<div class="p-3 rounded-xl border border-[var(--border)] space-y-2"><div class="flex items-center justify-between gap-2"><span class="font-bold text-sm">${title}</span><span class="flex items-center gap-2"><span class="text-xs ${status.includes('✓')?'kb-badge-success':'kb-badge-muted'} px-2 py-0.5 rounded-full font-bold">${status}</span>${action}</span></div>${fields}</div>`;
       const field=(id,label,val)=>`<label class="block text-xs font-bold">${label}<input id="${id}" class="kb-input w-full mt-1" dir="ltr" value="${esc(val||'')}"></label>`;
       openModal(`<div class="p-5 space-y-3" dir="rtl"><h3 class="font-bold">التتبع — ${esc(c.name)}</h3>
-      <div class="p-3 rounded-xl border border-[var(--border)] text-xs flex items-center justify-between"><span>${mc?'Meta متصل ✓':'Meta غير مربوط'}</span><button class="kb-btn-secondary px-3 py-1.5 text-xs" onclick="openMetaConnectModal('${c.id}')">${mc?'إعادة الربط':'ربط Meta'}</button></div>
-      ${field('trPixel','Meta Pixel ID',tr.pixelId||c.pixelId)}${field('trGtm','Google Tag Manager ID',tr.gtmId)}${field('trGa4','GA4 Measurement ID',tr.ga4Id)}${field('trClarity','Microsoft Clarity ID',tr.clarityId)}${field('trSnap','Snapchat Pixel ID',tr.snapPixelId)}${field('trTiktok','TikTok Pixel ID',tr.tiktokPixelId)}
+      ${card('Meta', mc?'متصل ✓':'غير مربوط', `<button class="kb-btn-secondary px-3 py-1.5 text-xs" onclick="openMetaConnectModal('${c.id}')">${mc?'إعادة الربط':'ربط Meta'}</button>`, field('trPixel','Meta Pixel ID',tr.pixelId||c.pixelId))}
+      ${card('Google', (tr.gtmId||tr.ga4Id)?'مُدخل ✓':'غير مُدخل','', field('trGtm','Google Tag Manager ID',tr.gtmId)+field('trGa4','GA4 Measurement ID',tr.ga4Id)+field('trClarity','Microsoft Clarity ID',tr.clarityId))}
+      ${card('Snapchat', c.snapchatConnected?'متصل ✓':(tr.snapPixelId?'مُدخل ✓':'غير مربوط'),'', field('trSnap','Snapchat Pixel ID',tr.snapPixelId))}
+      ${card('TikTok', tr.tiktokPixelId?'مُدخل ✓':'غير مربوط','', field('trTiktok','TikTok Pixel ID',tr.tiktokPixelId))}
       <div class="flex gap-2"><button class="kb-btn-primary px-4 py-2 text-xs" onclick="saveTracking('${c.id}')">حفظ التتبع</button><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="closeModal()">إغلاق</button></div></div>`);
     }
     function saveTracking(clientId){
