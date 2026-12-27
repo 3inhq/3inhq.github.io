@@ -1728,16 +1728,36 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       const h=kbHiddenMembers(); if(!h.includes(name)){h.push(name);localStorage.setItem('kb_hidden_members',JSON.stringify(h));}
       render(); showToast('تم حذف العضو من القائمة');
     }
+    function kbPlatformConn(clientId,platform){ try{return JSON.parse(localStorage.getItem('kb_conn_'+platform+'_'+clientId)||'null')}catch(e){return null} }
     function openTrackingModal(clientId){
-      const c=getClient(clientId); if(!c) return; const tr=c.tracking||{}; const mc=getMetaConnection(clientId);
-      const card=(title,status,action,fields)=>`<div class="p-3 rounded-xl border border-[var(--border)] space-y-2"><div class="flex items-center justify-between gap-2"><span class="font-bold text-sm">${title}</span><span class="flex items-center gap-2"><span class="text-xs ${status.includes('✓')?'kb-badge-success':'kb-badge-muted'} px-2 py-0.5 rounded-full font-bold">${status}</span>${action}</span></div>${fields}</div>`;
-      const field=(id,label,val)=>`<label class="block text-xs font-bold">${label}<input id="${id}" class="kb-input w-full mt-1" dir="ltr" value="${esc(val||'')}"></label>`;
+      const c=getClient(clientId); if(!c) return; const mc=getMetaConnection(clientId);
+      const plats=[
+        {key:'meta',name:'Meta',connected:!!mc,btn:mc?'إعادة الربط':'ربط Meta',fn:`openMetaConnectModal('${c.id}')`},
+        {key:'google',name:'Google Ads',connected:!!kbPlatformConn(c.id,'google'),btn:'ربط Google',fn:`openPlatformConnectModal('${c.id}','google')`},
+        {key:'snapchat',name:'Snapchat',connected:!!c.snapchatConnected||!!kbPlatformConn(c.id,'snapchat'),btn:'ربط Snapchat',fn:`openPlatformConnectModal('${c.id}','snapchat')`},
+        {key:'tiktok',name:'TikTok',connected:!!kbPlatformConn(c.id,'tiktok'),btn:'ربط TikTok',fn:`openPlatformConnectModal('${c.id}','tiktok')`}
+      ];
       openModal(`<div class="p-5 space-y-3" dir="rtl"><h3 class="font-bold">التتبع — ${esc(c.name)}</h3>
-      ${card('Meta', mc?'متصل ✓':'غير مربوط', `<button class="kb-btn-secondary px-3 py-1.5 text-xs" onclick="openMetaConnectModal('${c.id}')">${mc?'إعادة الربط':'ربط Meta'}</button>`, field('trPixel','Meta Pixel ID',tr.pixelId||c.pixelId))}
-      ${card('Google', (tr.gtmId||tr.ga4Id)?'مُدخل ✓':'غير مُدخل','', field('trGtm','Google Tag Manager ID',tr.gtmId)+field('trGa4','GA4 Measurement ID',tr.ga4Id)+field('trClarity','Microsoft Clarity ID',tr.clarityId))}
-      ${card('Snapchat', c.snapchatConnected?'متصل ✓':(tr.snapPixelId?'مُدخل ✓':'غير مربوط'),'', field('trSnap','Snapchat Pixel ID',tr.snapPixelId))}
-      ${card('TikTok', tr.tiktokPixelId?'مُدخل ✓':'غير مربوط','', field('trTiktok','TikTok Pixel ID',tr.tiktokPixelId))}
-      <div class="flex gap-2"><button class="kb-btn-primary px-4 py-2 text-xs" onclick="saveTracking('${c.id}')">حفظ التتبع</button><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="closeModal()">إغلاق</button></div></div>`);
+      ${plats.map(pl=>`<div class="p-4 rounded-xl border border-[var(--border)] flex items-center justify-between gap-3"><span class="font-bold">${pl.name}</span><span class="flex items-center gap-2"><span class="text-xs px-2 py-0.5 rounded-full font-bold ${pl.connected?'kb-badge-success':'kb-badge-muted'}">${pl.connected?'متصل ✓':'غير مربوط'}</span><button class="kb-btn-secondary px-3 py-1.5 text-xs" onclick="${pl.fn}">${pl.btn}</button></span></div>`).join('')}
+      <div class="flex gap-2"><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="closeModal()">إغلاق</button></div></div>`);
+    }
+    function openPlatformConnectModal(clientId,platform){
+      const c=getClient(clientId); if(!c) return;
+      const conf={google:{name:'Google Ads',idLabel:'رقم حساب Google Ads (Customer ID)',tokenLabel:'Developer Token / Access Token'},snapchat:{name:'Snapchat',idLabel:'رقم الحساب الإعلاني (Ad Account ID)',tokenLabel:'Access Token'},tiktok:{name:'TikTok',idLabel:'رقم المعلن (Advertiser ID)',tokenLabel:'Access Token'}}[platform];
+      const cur=kbPlatformConn(clientId,platform)||{};
+      openModal(`<div class="p-5 space-y-3" dir="rtl"><h3 class="font-bold">ربط ${conf.name} — ${esc(c.name)}</h3>
+      <p class="text-xs text-[var(--muted-foreground)]">أدخل بيانات حساب ${conf.name} لسحب الحملات وحالتها مباشرة.</p>
+      <label class="block text-xs font-bold">${conf.idLabel}<input id="plAccountId" class="kb-input w-full mt-1" dir="ltr" value="${esc(cur.accountId||'')}"></label>
+      <label class="block text-xs font-bold">${conf.tokenLabel}<input id="plToken" type="password" class="kb-input w-full mt-1" dir="ltr" placeholder="${cur.token?'محفوظ ••••'+esc(String(cur.token).slice(-4)):''}"></label>
+      <p class="text-[11px] p-3 rounded-xl" style="background:color-mix(in srgb,var(--warning) 12%,var(--card))">التوكن بيتحفظ في المتصفح ده بس ومش بيتبعت لأي مكان غير ${conf.name}. متحطش التوكن في الشات.</p>
+      <div class="flex gap-2"><button class="kb-btn-primary px-4 py-2 text-xs" onclick="savePlatformConnect('${c.id}','${platform}')">ربط وسحب الحملات</button><button class="kb-btn-secondary px-4 py-2 text-xs" onclick="openTrackingModal('${c.id}')">رجوع</button></div></div>`);
+    }
+    function savePlatformConnect(clientId,platform){
+      const accountId=document.getElementById('plAccountId').value.trim(); const token=document.getElementById('plToken').value.trim();
+      const cur=kbPlatformConn(clientId,platform)||{};
+      if(!accountId||(!token&&!cur.token)){ showToast('أدخل رقم الحساب والتوكن','warning'); return; }
+      localStorage.setItem('kb_conn_'+platform+'_'+clientId,JSON.stringify({accountId,token:token||cur.token,lastSyncAt:new Date().toISOString()}));
+      openTrackingModal(clientId); showToast('تم حفظ ربط المنصة');
     }
     function saveTracking(clientId){
       const c=getClient(clientId); if(!c) return;
