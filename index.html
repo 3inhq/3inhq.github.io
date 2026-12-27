@@ -1785,7 +1785,33 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
       const rows=state.clients.filter(c=>!isClientExpired(c)&&c.azzrkStatus!=='not-active').map(c=>{const info=getContractInfo(c);return `<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border)] text-start cursor-pointer"><span class="font-bold text-sm truncate flex items-center gap-1.5">${kbHealthDot(c)}${esc(c.name)}</span><span class="text-xs text-[var(--muted-foreground)] shrink-0">${esc(c.mbOwner||'بلا توزيع')}</span></button>`;}).join('');
       return kbBox('العملاء الحاليون','جميع العملاء النشطين ومسؤول كل عميل', rows||'<div class="kb-admin-empty">لا يوجد عملاء حاليون</div>');
     }
+
+    let kbMetaAutoSyncBusy=false, kbMetaAutoSyncLast=0, kbMetaAutoTimer=null;
+    async function kbAutoSyncMeta(){
+      if(kbMetaAutoSyncBusy || Date.now()-kbMetaAutoSyncLast<240000) return;
+      const connected=state.clients.filter(c=>getMetaConnection(c.id));
+      if(!connected.length) return;
+      kbMetaAutoSyncBusy=true; kbMetaAutoSyncLast=Date.now();
+      let changed=false;
+      for(const c of connected){
+        try{
+          const found=readRawMetaRecordInternal(c.id); if(!found) continue;
+          const rec=found.record;
+          const result=await fetchMetaAccountAndCampaigns(rec.adAccountId, rec.token, c.currency||rec.currency||'');
+          saveMetaConnection(c.id,{token:rec.token,adAccountId:rec.adAccountId,businessId:rec.businessId||'',pixelId:rec.pixelId||'',accountName:result.accountName||rec.accountName||'',currency:result.currency||rec.currency||'',lastSyncAt:new Date().toISOString()});
+          mergeMetaCampaignsIntoClient(c,result,{adAccountId:rec.adAccountId,businessId:rec.businessId||'',pixelId:rec.pixelId||''});
+          changed=true;
+        }catch(e){}
+      }
+      kbMetaAutoSyncBusy=false;
+      if(changed){ saveState(); if(currentSection==='overview'||currentSection==='campaigns') render(); }
+    }
+    function kbStartMetaAutoSync(){
+      setTimeout(kbAutoSyncMeta,800);
+      if(!kbMetaAutoTimer) kbMetaAutoTimer=setInterval(kbAutoSyncMeta,300000);
+    }
     function renderOverview() {
+      kbStartMetaAutoSync();
       if (kbRole === 'admin') {
         const d = kbAdminData();
         return `
