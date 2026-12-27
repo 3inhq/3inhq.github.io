@@ -232,6 +232,12 @@ html:not(.kb-dark) #kb-auth{background:#eef2f8!important;color:#111827!important
 html:not(.kb-dark) #kb-auth>div{background:#ffffff!important;box-shadow:0 8px 30px rgba(16,24,40,.12)}
 html:not(.kb-dark) #kb-auth p{color:#64748b!important}
 html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!important;border-color:#dbe1ea!important}
+</style><style>
+/* عين color system: navy structure, teal action, orange attention, red danger only */
+.kb-jira-head{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 7%,var(--card)),var(--card));border-bottom:1px solid var(--border)}
+.kb-jira-head h2{color:#0b1f3a} html.kb-dark .kb-jira-head h2{color:#e5eaf3}
+.kb-kpi-card{border-top:3px solid var(--primary)} .kb-kpi-card:nth-child(2){border-top-color:var(--error)} .kb-kpi-card:nth-child(3){border-top-color:var(--warning)} .kb-kpi-card:nth-child(4){border-top-color:#0b1f3a}
+.kb-kpi-icon{background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary);border-radius:10px;padding:6px 9px}
 </style></head>
 <body class="bg-[var(--background)] text-[var(--foreground)]">
   <!-- Outer shell dir="ltr": Fixed LEFT Sidebar + RIGHT Main Screen -->
@@ -1544,7 +1550,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
         if (h.level === 'red') rows.push({ sev: 3, html: `<button type="button" onclick="navigate('clients', { clientId: '${c.id}' })" class="w-full px-3 py-2 rounded-xl border border-[var(--border)] flex items-center justify-between gap-2 cursor-pointer text-start"><span class="flex items-center gap-2 min-w-0">${kbHealthDot(c)}<span class="text-sm truncate"><b>${esc(c.name)}</b> — ${esc(h.reasons.join(' • '))}</span></span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">${t('healthRisk')}</span></button>` });
       });
       rows.sort((a, b) => b.sev - a.sev);
-      return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden" style="border:2px solid var(--error)">${kbJiraHead('🔴 ' + t('decisions'), t('decisionsSub'))}
+      return `<section dir="${kbDir()}" class="kb-jira-card kb-admin-main-box overflow-hidden" style="border-top:4px solid var(--error)">${kbJiraHead('🔴 ' + t('decisions'), t('decisionsSub'))}
         <div class="p-3 space-y-1.5 flex-1 min-h-0 overflow-y-auto kb-scroll">${rows.length ? rows.map(r => r.html).join('') : `<div class="py-4 text-center text-sm font-bold" style="color: var(--success)">${t('decisionsEmpty')}</div>`}</div></section>`;
     }
     function renderBoxNewClients(d, sizeClass = 'kb-admin-main-box') {
@@ -1760,7 +1766,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     }
     function renderBoxUnassigned(d) {
       const rows=d.fresh.map(c=>`<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border text-start cursor-pointer" style="border-color:var(--error);background:color-mix(in srgb,var(--error) 6%,var(--card))"><span class="font-bold text-sm truncate">${esc(c.name)}</span><span class="text-xs font-bold px-2 py-0.5 rounded-full kb-badge-error shrink-0">مش متوزع</span></button>`).join('');
-      return kbBox('عملاء بلا توزيع','في انتظار التوزيع على الفريق', rows||'<div class="kb-admin-empty">الكل متوزع</div>', 'style="border:2px solid var(--error)"');
+      return kbBox('عملاء بلا توزيع','في انتظار التوزيع على الفريق', rows||'<div class="kb-admin-empty">الكل متوزع</div>', 'style="border-top:4px solid var(--error)"');
     }
     function renderBoxCampaignsSmall(d) {
       const broken=d.allCampaigns.filter(c=>c.status==='Ended').length;
@@ -1770,11 +1776,11 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
     function renderBoxCampaignsDetails(d) {
       if(!d.running.length) return kbBox('تفاصيل الحملات النشطة','مرّر لعرض كل حملة على حدة','<div class="kb-admin-empty">لا توجد حملات نشطة</div>');
       const slides=d.running.map(c=>`<div style="scroll-snap-align:start;min-width:100%" class="px-1"><div class="font-bold text-sm mb-2">${esc(c.clientName)} — ${esc(c.name||'')}</div><div class="grid grid-cols-3 gap-2 text-center text-xs">${[['المنصة',c.platform||'—'],['الهدف',c.objective||'—'],['الميزانية',c.budget||'—'],['المصروف',c.spent||'—'],['CTR',c.ctr??'—'],['ATC',c.atc??c.addToCart??'—']].map(x=>`<div class="p-2 rounded-lg border border-[var(--border)]"><div class="font-bold truncate">${esc(String(x[1]))}</div><div class="text-[var(--muted-foreground)] mt-1">${x[0]}</div></div>`).join('')}</div></div>`).join('');
-      const dots=d.running.map(()=>'<span class="w-2 h-2 rounded-full inline-block" style="background:var(--error)"></span>').join(' ');
+      const dots=d.running.map(()=>'<span class="w-2 h-2 rounded-full inline-block" style="background:#14b8a6"></span>').join(' ');
       return kbBox('تفاصيل الحملات النشطة','مرّر لعرض كل حملة على حدة', `<div class="flex overflow-x-auto kb-scroll" style="scroll-snap-type:x mandatory">${slides}</div><div class="text-center pt-2">${dots}</div><p class="text-[11px] text-[var(--muted-foreground)]">تظهر قيم CTR وATC عند وصول بيانات الحملة من المنصة.</p>`);
     }
 
-    function kbSectionHead(title){ return `<div class="px-4 py-2 rounded-xl text-white font-bold text-sm" style="background:var(--error)">${title}</div>`; }
+    function kbSectionHead(title){ return `<div class="px-4 py-2 rounded-xl text-white font-bold text-sm" style="background:linear-gradient(90deg,#0b1f3a,#12325c);border-inline-start:5px solid #14b8a6">${title}</div>`; }
     function renderBoxCurrentClients(d){
       const rows=state.clients.filter(c=>!isClientExpired(c)&&c.azzrkStatus!=='not-active').map(c=>{const info=getContractInfo(c);return `<button type="button" onclick="navigate('clients',{clientId:'${c.id}'})" class="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border)] text-start cursor-pointer"><span class="font-bold text-sm truncate flex items-center gap-1.5">${kbHealthDot(c)}${esc(c.name)}</span><span class="text-xs text-[var(--muted-foreground)] shrink-0">${esc(c.mbOwner||'بلا توزيع')}</span></button>`;}).join('');
       return kbBox('العملاء الحاليون','جميع العملاء النشطين ومسؤول كل عميل', rows||'<div class="kb-admin-empty">لا يوجد عملاء حاليون</div>');
