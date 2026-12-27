@@ -2601,7 +2601,7 @@ html:not(.kb-dark) #kb-auth input{background:#fff!important;color:#111827!import
                 const expired = isClientExpired(c);
                 const endsThisMonth = isContractEndingThisMonth(c);
                 const pkgs = c.packages || [];
-                const isTrial = !c.accountId; const cardSeverityClass = isTrial ? 'kb-client-card-trial' : (expired || info.severity === 'danger')
+                const isTrial = !c.accountId || c.isTest || /تيست|test/i.test(c.name||''); const cardSeverityClass = isTrial ? 'kb-client-card-trial' : (expired || info.severity === 'danger')
                   ? 'kb-client-card-danger'
                   : (endsThisMonth || info.severity === 'warning')
                     ? 'kb-client-card-warning'
